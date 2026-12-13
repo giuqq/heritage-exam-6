@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文化及古蹟旅遊｜模擬卷十</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.55; }
+  body { margin: 0; padding: clamp(16px, 4vw, 40px); background: light-dark(#f3f5f6, #131718); color: light-dark(#182423, #edf2f1); }
+  #heritage-paper-ten { max-width: 720px; margin: auto; display: grid; gap: 16px; }
+  [hidden] { display: none !important; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); }
+  h2 { font-size: 1.17rem; overflow-wrap: anywhere; }
+  .text-small { font-size: .9rem; }
+  .text-muted { color: light-dark(#425955, #b9cdca); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hq-head, .hq-card-layout, .hq-feedback { display: grid; gap: 12px; }
+  .hq-split, .viz-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .hq-split { justify-content: space-between; }
+  .card { padding: clamp(14px, 4vw, 24px); background: light-dark(white, #1f2829); border: 1px solid light-dark(#cad7d4, #435655); border-radius: 12px; }
+  .hq-choices { display: grid; gap: 8px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  .form-check { display: flex; align-items: baseline; gap: 8px; padding: 10px; border-radius: 8px; background: light-dark(#eef3f2, #273333); }
+  .form-check:has(input:checked) { box-shadow: inset 0 0 0 2px light-dark(#35716b, #8fc8bf); }
+  input { accent-color: light-dark(#12645b, #8fc8bf); }
+  .form-label { display: grid; gap: 6px; }
+  button, textarea, select { font: inherit; }
+  textarea, select { box-sizing: border-box; background: Canvas; color: CanvasText; border: 1px solid GrayText; border-radius: 6px; padding: 8px; }
+  textarea { width: 100%; resize: vertical; }
+  select { max-width: 9rem; }
+  button { min-height: 44px; padding: 6px 14px; border-radius: 8px; border: 1px solid light-dark(#52736b, #8facaa); background: Canvas; color: CanvasText; }
+  button:enabled, summary, .form-check:has(input:enabled) { cursor: pointer; }
+  button:disabled { opacity: .55; }
+  .btn-primary { background: light-dark(#155a51, #a4d4c9); color: light-dark(white, #0a2d28); }
+  .hq-feedback { border-top: 1px solid light-dark(#cad7d4, #435655); padding-top: 12px; }
+  #hq-review-list { padding-left: 1.75rem; overflow-wrap: anywhere; }
+  #hq-review-list li + li { margin-top: 12px; }
+
+  #hq-prompt {white-space:pre-line; line-height:1.65; font-size:clamp(1.03rem, 2vw, 1.15rem)}
+  .hq-head { gap:7px; }
+  h1 {font-family:"Songti TC",serif; font-size:clamp(1.35rem, 5.35vw, 2rem); letter-spacing:.015em}
+  .overline {font-size:.78rem; letter-spacing:.15em; color:light-dark(#916026,#efca94);font-weight:650}
+  progress {width:100%;height:7px;accent-color:#257665;}
+  #hq-grid {display:grid;gap:7px;grid-template-columns:repeat(10,1fr);margin-top:12px}
+  #hq-grid button {padding:0;min-width:0;min-height:35px;font-size:.85rem;}
+  #hq-grid .done {background:light-dark(#d6eee7,#284d48)}
+  #hq-grid .active {background:light-dark(#155a51,#a4d4c9);color:light-dark(white,#0a2d28)}
+  #hq-grid .miss {background:light-dark(#ffe9d2,#6c341e)}
+  #hq-transfer {display:grid;gap:10px;border-left:4px solid #29816c}
+  #hq-transfer p {line-height:1.6}
+  #hq-meta, summary {font-weight:600;color:light-dark(#1c675a,#a4d4c9)}
+  textarea {line-height:1.7;min-height:9rem}
+  #hq-status {font-variant-numeric:tabular-nums}
+  .form-check {padding:13px}
+  .form-check:has(input:enabled):hover {background:light-dark(#dfede9,#374647)}
+  @media(max-width:520px){#hq-grid {grid-template-columns:repeat(5,1fr)} button{padding:6px 11px} #heritage-paper-ten{gap:12px}}
+#hq-tools button{min-height:36px;padding:4px 9px;font-size:.87rem}#hq-tools{gap:6px}#hq-feedback p{white-space:pre-line}#hq-grid .active{outline:2px solid #49968a;outline-offset:1px}
+  </style>
+</head>
+<body>
+<section id="heritage-paper-ten" lang="zh-Hant">
+  <div class="hq-head">
+    <p class="overline">期末練習　／　10</p><h1>文化及古蹟旅遊｜模擬卷十</h1>
+    <p class="text-small text-muted">39 題　·　100 分　｜　客觀題 30 分　名詞解釋 20 分　簡答 50 分</p>
+    <p id="hq-exam-info" class="text-small" aria-live="polite"></p>
+  </div>
+  <p id="hq-storage-note" role="status" hidden>瀏覽器目前無法儲存進度。請在關閉此頁前完成作答。</p>
+  <progress id="hq-bar" aria-label="已答題數" max="39" value="0"></progress>
+  <section id="hq-transfer" class="card" hidden>
+    <strong>把答卷交給 Codex 批改</strong>
+    <p class="text-small">交卷時會下載「文化及古蹟旅遊－卷十答卷.txt」。若已存到這台 Mac 的「下載項目」，回到原對話說「已交卷」即可。在其他裝置上，請把檔案或複製的答卷貼回對話。網頁不會自動上傳。</p>
+    <div class="viz-row"><button id="hq-download" class="btn-primary">重新下載答卷</button><button id="hq-copy">複製答卷</button></div>
+    <p id="hq-notice" class="text-small" role="status"></p>
+    <textarea hidden id="hq-fallback" aria-label="供複製的答卷" readonly></textarea>
+  </section>
+  <div class="hq-split"><details style="flex:1;min-width:0" id="hq-jump"><summary>選題與檢查漏答</summary>
+  <p class="text-small text-muted">深綠為當前題，淺綠為已答。交卷後橙色標示答錯或漏答的客觀題。</p><div id="hq-grid"></div></details></div>
+  <div id="hq-tools" class="viz-row"><button id="hq-terms">名詞解釋 · 31</button><button id="hq-written">先做簡答 · 35</button><button id="hq-blank">下一道未答</button></div>
+  <p id="hq-status" class="text-small text-muted" aria-live="polite"></p>
+  <article id="hq-item" class="card hq-card-layout" aria-labelledby="hq-prompt">
+    <p id="hq-meta" class="text-small text-muted"></p>
+    <h2 id="hq-prompt" class="hq-prompt"></h2>
+    <div class="hq-card-layout">
+      <div id="hq-inputs"></div>
+    </div>
+    <div id="hq-feedback" class="hq-feedback" aria-live="polite" hidden></div>
+  </article>
+  <div class="hq-split">
+    <div class="viz-row" id="hq-nav">
+      <button class="btn" id="hq-prev" type="button">上一題</button>
+      <button class="btn" id="hq-next" type="button">下一題</button>
+    </div>
+    <button class="btn btn-primary" id="hq-finish" type="button">交卷</button>
+  </div>
+  <details id="hq-review" hidden>
+    <summary id="hq-review-toggle" class="cursor-interaction">查看錯題</summary>
+    <p id="hq-review-empty" class="text-small text-muted" hidden>這份試卷沒有答錯的客觀題。</p>
+    <ol id="hq-review-list"></ol>
+  </details>
+  <script type="application/json" id="hq-data">{
+  "bank": [
+    {
+      "id": "paper10-1",
+      "kind": 0,
+      "source": "補充資料 · 第 1 頁",
+      "points": 1,
+      "prompt": "一位導遊說「這兩處都入選新世界七大奇蹟，而且都在南美洲」。他指的是哪一組？",
+      "why": "馬丘比丘在秘魯，基督救世主像在巴西。兩地均在南美洲。奇琴伊察在墨西哥，佩特拉古城在約旦。",
+      "choices": [
+        "佩特拉古城與泰姬陵",
+        "奇琴伊察與羅馬競技場",
+        "馬丘比丘與基督救世主像",
+        "萬里長城與佩特拉古城"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "paper10-2",
+      "kind": 0,
+      "source": "補充資料 · 第 2 頁",
+      "points": 1,
+      "prompt": "導賞投訴信寫道「台上的人聲稱代表我們整個族群，但我們從來沒有推選他，連他自稱的傳承身份也查不到。」按五種被扭曲的真實性，爭議的核心是甚麼？",
+      "why": "信件質疑表演者能否代表某種文化，故屬文化冒充者。若爭議在不同人採用的真實標準，才對應相對真實性。",
+      "choices": [
+        "文化冒充者",
+        "不確定的過去",
+        "理想化的過去",
+        "相對真實性"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-3",
+      "kind": 0,
+      "source": "補充資料 · 第 4 頁",
+      "points": 1,
+      "prompt": "遊客在甲館看到按年代收藏和研究的文物。乙園則圍繞一段歷史故事，在新址搭景，提供角色扮演和互動劇場。乙園最符合哪一類吸引物？",
+      "why": "乙園以歷史為主題設計遊覽及娛樂體驗，場地可以設在事件原址以外。甲館才以藏品和研究為主。",
+      "choices": [
+        "地方博物館",
+        "考古遺址",
+        "宗教遺址",
+        "歷史主題公園"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "paper10-4",
+      "kind": 0,
+      "source": "補充資料 · 第 5 頁",
+      "points": 1,
+      "prompt": "傳統婚禮原本只在新婚家庭中舉行，如今酒店請演員替互不相識的旅客演出。即使動作和服飾完全保留，哪項變化仍然清楚可見？",
+      "why": "文化離開原有家庭關係與婚嫁場合，仍屬去脈絡化。保留動作與服飾不代表保留原有社會功能。",
+      "choices": [
+        "地方文化已失傳",
+        "儀式脫離原來的社會關係",
+        "居民被迫搬離",
+        "歷史建築的材料被替換"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-5",
+      "kind": 0,
+      "source": "期末複習資料 · 尋求真實：遺產、旅遊和難以捉摸的真實性",
+      "points": 1,
+      "prompt": "景區導演僱用演員在仿建郵局重演寄信過程。一名遊客認定郵局每天都在正常營業。按 Cohen 四格，這名遊客的體驗屬於哪一類？",
+      "why": "客觀上是安排的重演，主觀上卻當作日常營業，對應舞臺化的真實性。",
+      "choices": [
+        "舞臺化的真實性",
+        "人造的真實性",
+        "否認真實性",
+        "真實的體驗"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-6",
+      "kind": 0,
+      "source": "補充資料 · 第 9 頁",
+      "points": 1,
+      "prompt": "遊客拍下紅街市的幾何裝飾和利落線條，想把照片歸入澳門建築圖冊。按補充資料，最適合哪一章？",
+      "why": "紅街市是裝飾藝術風格的例子。可從幾何裝飾、線條及輪廓辨認。",
+      "choices": [
+        "折衷主義",
+        "仿羅馬式",
+        "裝飾藝術風格",
+        "摩爾復興式"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "paper10-7",
+      "kind": 0,
+      "source": "補充資料 · 第 8 頁",
+      "points": 1,
+      "prompt": "若一位導遊要說明「地名可記錄海灣外形」，哪一段解說最切題？",
+      "why": "濠鏡的這種解釋直接來自地形。其他選項分別指向文學、信仰及語言轉寫。",
+      "choices": [
+        "詩人常以濠江稱呼澳門",
+        "媽港反映居民對媽祖的信仰",
+        "Macau 的名稱有不同語音來源說法",
+        "南北海灣圓曲如鏡，是濠鏡一名的解釋之一"
+      ],
+      "correct": [
+        3
+      ]
+    },
+    {
+      "id": "paper10-8",
+      "kind": 0,
+      "source": "補充資料 · 第 1 頁",
+      "points": 1,
+      "prompt": "兩份旅遊廣告都提到藝術名城。哪項資料最能顯示托馬斯・庫克所代表的旅行方式轉變？",
+      "why": "關鍵是由組織者設計和提供旅行服務，把文化資源組合成團體行程。",
+      "choices": [
+        "青年要自備介紹信向畫家請教",
+        "主辦者把交通與參訪地點合併安排，公開招收團員",
+        "旅客跟私人導師學習語言數年",
+        "信眾按宗教節期自行規劃行程"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-9",
+      "kind": 0,
+      "source": "補充資料 · 第 6 頁",
+      "points": 1,
+      "prompt": "一處遺址的遊人離開步道抄近路。為判斷問題是否已從「踩踏」發展為「侵蝕」，下列哪項觀察最有力？",
+      "why": "植被減少後表土被雨水沖走，直接反映侵蝕。人流及使用情況只能提示壓力。",
+      "choices": [
+        "週末入場人次上升",
+        "遊客投訴指示牌不清楚",
+        "失去植被的坡面在雨後出現表土流失",
+        "步道旁的長椅經常坐滿"
+      ],
+      "correct": [
+        2
+      ]
+    },
+    {
+      "id": "paper10-10",
+      "kind": 0,
+      "source": "補充資料 · 第 2 頁",
+      "points": 1,
+      "prompt": "一張景點海報被撤下後，首次到訪者大減，老顧客數量相若，館藏和入場費均未改變。按旅遊吸引物模型，哪項變化最值得先調查？",
+      "why": "海報協助潛在遊客發現和理解吸引物。撤下海報可能影響資訊接觸，仍要調查才能確定原因。",
+      "choices": [
+        "新旅客能否接觸介紹該館的資訊標記",
+        "館藏原件是否突然失去歷史價值",
+        "附近居民是否改變日常消費方式",
+        "該館的遺產尺度是否由地方轉為個人"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-11",
+      "kind": 1,
+      "source": "補充資料 · 第 7 頁",
+      "points": 1,
+      "prompt": "某文化景觀要分開記錄已發生的危險和未來風險。哪些證據支持列為「確定的危險」？",
+      "why": "A、D 有嚴重損害的現場證據。B、C 仍屬可能發生的風險。",
+      "choices": [
+        "原有梯田已大面積崩塌，關鍵結構嚴重受損",
+        "氣候模型預示三十年後降雨量可能改變",
+        "新公路還在比較選址，尚未施工",
+        "實地調查確認重要歷史格局已被拆除，文化意義嚴重流失"
+      ],
+      "correct": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": "paper10-12",
+      "kind": 1,
+      "source": "補充資料 · 第 8 頁",
+      "points": 1,
+      "prompt": "一條路線名為「考古學家在路環」。按補充資料，哪些內容可以寫進講稿？",
+      "why": "1972 年是調查時間。黑沙人類活動的年代須按出土資料推斷，兩者不能混用。",
+      "choices": [
+        "1972 年是黑沙最早的人類活動年代",
+        "香港考古學會曾於 1972 年 7 月應邀調查",
+        "調查範圍包括竹灣、黑沙、路環村及九澳",
+        "出土材料及區域比較指向黑沙約六千多年前已有人類活動"
+      ],
+      "correct": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "paper10-13",
+      "kind": 1,
+      "source": "補充資料 · 第 9 頁",
+      "points": 1,
+      "prompt": "導賞團想找「地點、風格、特徵」三項均配對正確的建築卡。應保留哪些？",
+      "why": "A、C 的地點與辨識特徵相符。馬禮遜教堂屬仿羅馬式，聖若瑟修院教堂屬巴洛克式。",
+      "choices": [
+        "聖彌額爾小堂、哥特復興式、尖拱及垂直線條",
+        "馬禮遜教堂、巴洛克式、強烈曲線與雕塑動感",
+        "港務局大樓、摩爾復興式、富變化的券拱及拱廊",
+        "聖若瑟修院教堂、仿羅馬式、厚重簡潔的牆面"
+      ],
+      "correct": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": "paper10-14",
+      "kind": 1,
+      "source": "補充資料 · 第 7 頁",
+      "points": 1,
+      "prompt": "下列哪些決定應由世界遺產委員會按其國際職責處理？",
+      "why": "A、B、D 分別對應列名、瀕危名錄及基金管理。C 是地方行政工作。",
+      "choices": [
+        "審議某締約國提交的新提名",
+        "決定某處遺產是否移出瀕危名錄",
+        "批准單一城市的商戶延長營業時間",
+        "審議世界遺產基金的援助分配"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "paper10-15",
+      "kind": 1,
+      "source": "補充資料 · 第 2 頁",
+      "points": 1,
+      "prompt": "村民決定哪些活動可以向遊客展示。哪些安排體現了為居民保留「後廳」的做法？",
+      "why": "B、C 保留社群私密活動或日常空間。A、D 雖在屋後或要預約，仍是面向遊客的展示。",
+      "choices": [
+        "把公開售票的皮影戲由廣場移到屋後",
+        "村民只在家族成員在場時舉行一段私人儀式",
+        "把居民日常煮食的廚房劃在參觀路線以外",
+        "為攝影團設計一場需提前登記的室內表演"
+      ],
+      "correct": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "paper10-16",
+      "kind": 1,
+      "source": "補充資料 · 第 1 頁",
+      "points": 1,
+      "prompt": "民宿主人說「我想讓旅客為這些服務專程來訪」。哪些新增安排已讓原來的配套服務承載具體的地方歷史或文化內容？",
+      "why": "A、C、D 分別帶出住宅記憶、飲食傳承及航運文化。B 提供便利，未交代文化內容。",
+      "choices": [
+        "住宿包括參觀原有家族廳堂，聆聽屋主講述老宅沿革",
+        "為長者增設行李寄送和接送服務",
+        "早餐由街坊教旅客用家傳食譜製作節慶糕點",
+        "接駁船沿舊航線行駛，船工示範傳統靠岸方式"
+      ],
+      "correct": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "paper10-17",
+      "kind": 1,
+      "source": "補充資料 · 第 6 頁",
+      "points": 1,
+      "prompt": "某古村希望用一組指標追蹤「傳統是否重新活躍」及「居民是否更認同自己的文化」。哪些結果能直接回答這兩個問題中的至少一個？",
+      "why": "A 顯示文化復興，B 反映文化自豪感，C、D 主要是經濟或設施方面的結果。",
+      "choices": [
+        "停辦十年的傳統巡遊重新由街坊籌辦",
+        "受訪居民表示更願意向外地朋友介紹自己的方言，並以此為榮",
+        "停車場收入足夠支付路面修繕",
+        "村外酒店增加了夜班職位"
+      ],
+      "correct": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": "paper10-18",
+      "kind": 1,
+      "source": "補充資料 · 第 8 頁",
+      "points": 1,
+      "prompt": "以下哪些導賞說法把年份與事件配對正確？",
+      "why": "澳門在 1995 年取得準成員資格，歷史城區於 2005 年列名。A、B 對調了事件。",
+      "choices": [
+        "1995 年，澳門歷史城區列入世界遺產名錄",
+        "2005 年，澳門成為聯合國教科文組織準成員",
+        "1982 年，中國內地首次通過《中華人民共和國文物保護法》",
+        "2013 年，澳門第 11/2013 號法律《文化遺產保護法》公布"
+      ],
+      "correct": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "paper10-19",
+      "kind": 1,
+      "source": "期末複習資料 · 遺產供給：吸引物和服務",
+      "points": 1,
+      "prompt": "海港博物館想把「工業遺產」和「黑色旅遊」各做一個單元。哪些展項配對得當？",
+      "why": "A、D 關注製造或運輸活動，B 聚焦死亡及哀悼。黑色旅遊的關鍵在主題，展牆顏色沒有分類作用。",
+      "choices": [
+        "船廠機械如何改變造船工序，屬工業遺產",
+        "海難家屬的口述和追悼傳統，屬黑色旅遊",
+        "因為展廳用黑色牆身而將海景攝影展列作黑色旅遊",
+        "以舊鐵路運送船用鋼材的歷史說明工業遺產"
+      ],
+      "correct": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "id": "paper10-20",
+      "kind": 1,
+      "source": "期末複習資料 · 空間視角和遺產資源",
+      "points": 1,
+      "prompt": "同一條古道有多種解說方式。哪些敘述及尺度配對正確？",
+      "why": "A 忽略正式列名，D 涉及家族歷史，屬個人尺度。B、C 的關鍵是所關聯的群體。",
+      "choices": [
+        "沿途建築分佈很廣，足以判定為世界遺產",
+        "古道如何協助形成全國交通網絡及國民認同，屬國家尺度",
+        "沿途各村的共同墟市記憶，屬地方或區域尺度",
+        "旅客尋找曾祖父赴外地謀生的路線，屬世界尺度"
+      ],
+      "correct": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "paper10-21",
+      "kind": 2,
+      "source": "補充資料 · 第 2 頁",
+      "points": 1,
+      "prompt": "居民長年各自使用兩座相鄰會館。若只知道遊客可依次參觀兩館，就足以判斷兩地文化已融合成新的文化表達。",
+      "why": "參觀次序不能證明文化元素如何融合或產生新表達。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-22",
+      "kind": 2,
+      "source": "期末複習資料 · 尋求真實：遺產、旅遊和難以捉摸的真實性",
+      "points": 1,
+      "prompt": "一位遊客明知故事經過設計，仍然覺得表演精彩而再次購票。按厄里的觀點，能識別設計和享受娛樂可以同時發生。",
+      "why": "旅客可以辨識人造部分，同時接受它的娛樂價值。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-23",
+      "kind": 2,
+      "source": "補充資料 · 第 4 頁",
+      "points": 1,
+      "prompt": "同一座山既有重要寺廟又有茂密森林，單憑這兩種景物同時存在，就可在世界遺產分類中判定它是混合遺產。",
+      "why": "文化與自然雙重遺產須同時符合文化和自然方面的相關列名要求。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-24",
+      "kind": 2,
+      "source": "期末複習資料 · 為今天保護過去：遺產保護與旅遊",
+      "points": 1,
+      "prompt": "管理部門要判斷鄰近大樓會否遮擋東望洋燈塔。即使工程沒有接觸燈塔本體，也有理由研究周邊樓高及視線。",
+      "why": "保護視廊需要考慮周邊開發及景觀環境。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-25",
+      "kind": 2,
+      "source": "補充資料 · 第 6 頁",
+      "points": 1,
+      "prompt": "兩件藏品曾經受相同時間的照明，館方就可以不理會材料的光敏感程度，推定兩者的褪色風險相等。",
+      "why": "風險和材料特性、光照強度及累積時間等相關。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-26",
+      "kind": 2,
+      "source": "補充資料 · 第 5 頁",
+      "points": 1,
+      "prompt": "在舊街旅遊化的研究中，即使居民人口暫時平穩，仍可用商店服務對象及營業時段的變化來觀察街區是否轉向遊客。",
+      "why": "店舖是否按遊客需要重新安排服務，可以反映旅遊化。居民搬遷並非必要條件。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-27",
+      "kind": 2,
+      "source": "補充資料 · 第 2 頁",
+      "points": 1,
+      "prompt": "一本導覽書把已有文獻支持的貧困史刪去，只留下富商宴會的盛況。按歷史呈現的分類，這可以視作理想化的過去。",
+      "why": "有意選取討喜的部分，會令過去呈現得過於美好。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-28",
+      "kind": 2,
+      "source": "補充資料 · 第 7 頁",
+      "points": 1,
+      "prompt": "世界遺產從瀕危名錄中移出，代表它同一天也必須從《世界遺產名錄》除名。",
+      "why": "危險解除可使遺產退出瀕危名錄並繼續保留世界遺產資格。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-29",
+      "kind": 2,
+      "source": "期末複習資料 · 文化遺產與旅遊介紹",
+      "points": 1,
+      "prompt": "一名旅客因專門研究古建築而安排整趟旅程。即使臨時取消了付費導賞，仍可依其學習動機把他視為嚴肅型旅遊者。",
+      "why": "主動為學習而出行是判斷的主要依據，是否購買導賞不決定類型。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        0
+      ]
+    },
+    {
+      "id": "paper10-30",
+      "kind": 2,
+      "source": "補充資料 · 第 9 頁",
+      "points": 1,
+      "prompt": "導遊向旅客介紹盧家大屋時，把假山、水池和曲橋組成的江南園林視作該建築最有代表性的辨識特徵，符合補充資料的分類。",
+      "why": "盧家大屋是嶺南傳統民居及中西融合的例子。江南園林的例子是盧廉若公園。",
+      "choices": [
+        "T　正確",
+        "F　錯誤"
+      ],
+      "correct": [
+        1
+      ]
+    },
+    {
+      "id": "paper10-31",
+      "kind": 3,
+      "source": "補充資料 · 第 6 頁",
+      "points": 5,
+      "prompt": "儀式垃圾\n清潔隊在巡遊結束後收到三袋物品。甲是祭禮使用後的紙花與燭頭，乙是工作人員的午餐盒，丙是下次巡遊仍會使用的旗幟。\n① 用一句話界定儀式垃圾。（2 分）\n② 哪一袋符合？說明另兩袋為何不符合。（2 分）\n③ 寫出堆積後的一項具體影響。（1 分）",
+      "why": "宗教或儀式活動中使用（1 分）且已棄置的物品或殘餘物（1 分）。甲符合（1 分），乙是一般餐飲垃圾，丙仍在使用（各 0.5 分）。例如燭頭與紙花散落街道破壞景觀，或流入水溝造成污染（1 分）。"
+    },
+    {
+      "id": "paper10-32",
+      "kind": 3,
+      "source": "補充資料 · 第 5 頁",
+      "points": 5,
+      "prompt": "示範效應\n一位居民說「我在海旁看見遊客帶摺椅讀書，現在每逢週末我也這樣做。」另一位說「遊客多了，我把原有的早跑時間提前半小時避開人群。」\n① 解釋示範效應及其與文化變遷的關係。（3 分）\n② 兩人都改變習慣，為何只有一人的經歷直接符合？（2 分）",
+      "why": "居民接觸、觀察遊客（1 分），模仿其行為或生活方式（1 分），長期可引起社群習慣或價值觀改變（1 分）。第一位仿效遊客帶椅讀書（1 分）。第二位調整時間為了避開人流，未呈現模仿（1 分）。"
+    },
+    {
+      "id": "paper10-33",
+      "kind": 3,
+      "source": "補充資料 · 第 2 頁",
+      "points": 5,
+      "prompt": "舞臺真實性\n一座老宅每逢旅行團到達，就安排演員在內院演出「一家人日常寫春聯」。遊客從半開的門縫看進去，以為自己碰巧看到了住戶的生活。\n① 按麥克坎奈爾的觀點解釋這個名詞。（3 分）\n② 分別說明排演時間及半開的門在案例中有甚麼作用。（2 分）",
+      "why": "遊客希望接觸真實在地生活（1 分），接待者選擇並重新安排地方文化作展示（1 分），使人感到接觸了自然發生的日常活動或後臺生活（1 分）。按團到達時間演出說明有預先組織（1 分）。半開的門讓遊客產生偶然窺見住戶私人活動的印象（1 分）。"
+    },
+    {
+      "id": "paper10-34",
+      "kind": 3,
+      "source": "補充資料 · 第 4 頁",
+      "points": 5,
+      "prompt": "世界遺產\n市政府擬把一處山地寫成「已獲世界遺產資格」，現有文件卻只有專家推薦信。\n① 用正式公約、審議機構及名錄全名界定世界遺產。（3 分）\n② 列出三種類別。（1 分）\n③ 推薦信是否足以證明資格？寫出你會查核的資料。（1 分）",
+      "why": "依《保護世界文化和自然遺產公約》（1 分），經世界遺產委員會審議通過（1 分），列入《世界遺產名錄》的遺產（1 分）。類別包括文化、自然、文化與自然雙重或混合遺產（共 1 分）。推薦信不足以證明，須查核正式名錄或委員會的列名決議（1 分）。"
+    },
+    {
+      "id": "paper10-35",
+      "kind": 4,
+      "source": "補充資料 · 第 6–7 頁",
+      "points": 10,
+      "prompt": "《布拉憲章》五種保育方法\n舊碼頭的工程分成三組。請用五種不同的方法完成建議書。每種方法寫出名稱、具體做法、一項優點及一項局限，各佔 0.5 分。\n① 石牆要留住目前的風化痕跡，排水系統需要持續護理。分別用哪種方法？（4 分）\n② 甲亭仍有全部原構件，乙亭構件盡失，兩亭都有可靠舊圖。如何分別恢復舊貌？（4 分）\n③ 倉庫要保留重要空間特色並改作閱覽室。用哪種方法？（2 分）",
+      "why": "各項名稱、做法、優點、局限各 0.5 分。① 保存，穩定牆面並維持現狀，可保留歷史痕跡，改動彈性低。日常保養，定期巡查清理排水系統，可及早防止劣化，須持續投入人力。② 甲用修復，按圖重組原件而不引入新料，保留原材料，但需專門技術或查證構件。乙用重建，按可靠圖則引入新材料，能重現已消失的形貌，但材料真實性較低。③ 再利用，保留特色並調整空間以配合閱讀用途，可延續社會功能，不當改動可能損害原有格局。"
+    },
+    {
+      "id": "paper10-36",
+      "kind": 4,
+      "source": "補充資料 · 第 9 頁及期末複習資料",
+      "points": 10,
+      "prompt": "西方古典五柱式\n導賞考核要你用五個不同的建築例子辨認柱式，請按下列兩組作答。\n① 柱頭簡潔的一組有兩種。寫出各自的名稱、能區分兩者的外觀特徵及一個建築例子。（4 分）\n② 另外三種分別以渦卷、葉飾或兩者結合為主要特徵。逐一配對名稱，並各舉一個建築例子。（6 分）\n每種名稱及特徵各 0.5 分，例子 1 分。可用澳門或海外例子。",
+      "why": "每種 2 分。多立克式，柱頭簡潔，古希臘式柱身常有凹槽或無獨立柱礎，雅典帕德嫩神廟外柱廊或澳門市政署大樓中央大門兩側壁柱。塔司乾式，粗壯光滑無凹槽，倫敦柯芬園聖保羅教堂東側門廊。愛奧尼亞式，成對渦卷，崗頂劇院或雅典娜勝利神廟。科林斯式，茛苕葉飾，羅馬萬神殿正門門廊。混合式，突出渦卷和葉飾並用，羅馬提圖斯凱旋門。譯名不同或其他正確例子均可。"
+    },
+    {
+      "id": "paper10-37",
+      "kind": 4,
+      "source": "期末複習資料 · 文化遺產與旅遊介紹",
+      "points": 10,
+      "prompt": "宗教旅遊\n一家旅行社把參觀教堂的客人全列為同一類。甲為參加宗教慶典而專程前來，即使導賞取消仍會到場。乙要完成宗教藝術研究，即使當天沒有慶典也會來看祭壇雕刻。兩人入場後都曾靜默、拍照。\n① 界定宗教旅遊。（2 分）\n② 按兩種子類型分別為甲、乙分類。每人寫出判斷依據及一項合適安排。（各 3 分）\n③ 為甚麼只看照片或入場行為容易誤判？請設計一條能辨別兩者的訪談問題。（2 分）",
+      "why": "① 涵蓋為宗教信仰或精神目的出行（1 分），以及到宗教場所參觀學習宗教歷史、建築或文物（1 分）。② 甲朝聖，專程參與信仰活動，可預留參禮時間。乙宗教古蹟與文物觀光，以藝術研究為首要目的，可安排雕刻解說。每人類型、依據及安排各 1 分。③ 同樣行為可由不同動機促成（1 分）。例如「這次專程到這裏，你最希望完成哪件事？」能問出主要動機即可（1 分）。"
+    },
+    {
+      "id": "paper10-38",
+      "kind": 4,
+      "source": "補充資料 · 第 5–6 頁",
+      "points": 10,
+      "prompt": "文化遺產旅遊的負面社會文化影響\n某村發展旅遊後，遊客長期佔用村口休憩區，居民與遊客逐漸互相敵視。業者又擅用村民禁止公開的圖案印製手信。\n① 從上文指出三種負面社會文化影響，逐項引用情境證據。（3 分）\n② 補齊複習資料中其餘三種負面社會文化影響。每種自擬一個不同的例子。（每種 2 分，共 6 分）\n③ 對村口休憩區提出一項可行措施。（1 分）",
+      "why": "① 社會空間使用衝突，遊客佔用休憩區。居民與遊客關係不和諧，雙方產生敵意。文化竊取，擅自使用禁止公開的圖案。每項名稱及對應證據各 0.5 分。② 文化變遷，如居民受遊客影響而逐漸放棄原有習慣。文化商品化，如原有儀式改成售票表演。被迫遷移，如為開發酒店而被迫搬離村落。每項名稱及例子各 1 分。能說明圖案商品化並在其餘三項補回文化竊取的答案同樣可得分，六項不重複。③ 為居民保留座位或時段、另設遊客集合點等（1 分）。"
+    },
+    {
+      "id": "paper10-39",
+      "kind": 4,
+      "source": "補充資料 · 第 3 頁",
+      "points": 10,
+      "prompt": "遊客判斷真實性的八種方式\n一位旅客在澳門老店購買手製燈籠。她認為「看起來漂亮，就能證明是本地製作，而且歷史完全準確」。\n① 列出資料中的八種判斷方式。每一種都配一個買燈籠時可以觀察或查問的例子。（每項名稱和例子各 0.5 分，共 8 分）\n② 分別說明她對「本地製作」和「歷史準確」的推論各欠哪一項證據。（2 分）",
+      "why": "① 審美觀，看配色與構圖。獨特性，觀察罕見造型。文化與歷史完整性，對照舊圖冊。手工技藝，看紮作接合細節。本地性，了解哪位本地工匠參與。親身經歷，親眼觀看製作。現實功能與本地使用，了解街坊節慶是否仍使用。認證或契約，核對工匠簽名或產地標籤。各名稱和例子各 0.5 分。② 外觀不能證實製造地，可查工坊生產記錄或產地證明（1 分）。外觀亦不能證實歷史準確，應與可查年代的舊照或文獻比對（1 分）。"
+    }
+  ],
+  "course": {
+    "01": "文化遺產與旅遊介紹",
+    "02": "遺產供給：吸引物和服務",
+    "03": "空間視角和遺產資源",
+    "04": "尋求真實：遺產、旅遊和難以捉摸的真實性",
+    "06": "遺產保護的需要：旅遊影響",
+    "07": "為今天保護過去：遺產保護與旅遊",
+    "MO": "澳門文化之旅"
+  },
+  "labels": [
+    "單選",
+    "多選",
+    "是非",
+    "名詞解釋",
+    "簡答"
+  ]
+}</script>
+  <script>
+    (() => {
+      const root = document.getElementById('heritage-paper-ten');
+      const el = name => root.querySelector('#hq-' + name);
+      const data = JSON.parse(el('data').textContent);
+      const { bank, course, labels } = data;
+      const activeExam = () => bank;
+      const storageKey = 'heritage-exam-10-v1';
+      let state = load();
+
+      function emptyExam() {
+        return { examIndex: 0, submitted: false, exam: {} };
+      }
+
+      function load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(storageKey));
+          return { ...emptyExam(), ...saved };
+        } catch {
+          return emptyExam();
+        }
+      }
+
+      function save() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(state));
+        } catch {
+          el('storage-note').hidden = false;
+        }
+      }
+
+      function node(tag, text) {
+        const element = document.createElement(tag);
+        if (text !== undefined) element.textContent = text;
+        return element;
+      }
+
+      const isCorrect = (question, answer) => Array.isArray(answer) &&
+        answer.length === question.correct.length && question.correct.every(index => answer.includes(index));
+      const responseEntered = answer => Array.isArray(answer) ? answer.length > 0 : Boolean(answer?.trim());
+
+      function diffText(q,a=[]){
+        const pick=arr=>arr.map(i=>'ABCD'[i]).join('、');
+        const missing=pick(q.correct.filter(i=>!a.includes(i)));
+        const extra=pick(a.filter(i=>!q.correct.includes(i)));
+        return [missing?'漏選 '+missing:'',extra?'多選 '+extra:''].filter(Boolean).join('　｜　');
+      }
+      function renderReview() {
+        const review = el('review');
+        review.hidden = !state.submitted;
+        if (review.hidden) {
+          review.open = false;
+          el('review-list').replaceChildren();
+          return;
+        }
+
+        const entries = [];
+        bank.forEach((question, index) => {
+          if (!question.choices) return;
+          const answer = state.exam[question.id];
+          if (isCorrect(question, answer)) return;
+          const item = node('li');
+          item.value = index + 1;
+          const describe = indices => indices.map(i =>
+            (question.kind === 2 ? '' : 'ABCD'[i] + '．') + question.choices[i]).join('、');
+          item.append(node('strong', question.prompt));
+          if (!responseEntered(answer)) item.append(node('p','未作答')); else item.append(node('p', '你的選擇：' + describe(answer)));
+          item.append(node('p', '正確答案：' + describe(question.correct)),
+            node('p', question.why));
+          if(question.kind===1) item.insertBefore(node('strong',diffText(question,answer)),item.lastChild);
+          item.append(node('small',question.source));
+          entries.push(item);
+        });
+
+        el('review-toggle').textContent = '查看錯題（' + entries.length + '）';
+        el('review-empty').hidden = entries.length > 0;
+        el('review-list').replaceChildren(...entries);
+      }
+
+      function syncTotals() {
+        el('transfer').hidden = !state.submitted;
+        bank.forEach((q,i) => {
+          const btn = el('grid').children[i];
+          const done = responseEntered(state.exam[q.id]);
+          const miss = state.submitted && q.choices && !isCorrect(q,state.exam[q.id]);
+          btn.className = (miss ? 'miss' : done ? 'done' : '') + (i === state.examIndex ? ' active' : '');
+          btn.setAttribute('aria-label', '第'+(i+1)+'題 '+labels[q.kind]+(done ? (miss?' 答錯':' 已答'):' 未答'));
+        });
+        const answered = activeExam().filter(question => responseEntered(state.exam[question.id])).length;
+        el('bar').value = answered;
+        el('tools').hidden = state.submitted;
+        el('blank').disabled = answered===bank.length;
+        if (!state.submitted) {
+          el('exam-info').textContent = '已作答 ' + answered + '／39 題。交卷後顯示客觀題成績並下載答卷。';
+          return;
+        }
+        const objective = activeExam().filter(question => question.choices && isCorrect(question, state.exam[question.id])).length;
+        const parts=[0,1,2].map(k=>labels[k]+' '+bank.filter(q=>q.kind===k&&isCorrect(q,state.exam[q.id])).length+'／10');
+        el('exam-info').textContent='客觀題 '+objective+'／30 分（'+parts.join(' · ')+'）。名詞解釋與簡答共 70 分，待 Codex 批改。';
+      }
+
+      function showFeedback(question, answer) {
+        const feedback = el('feedback');
+        feedback.hidden = false;
+        feedback.replaceChildren();
+        if (question.choices) {
+          const right = question.correct.map(i => (question.kind===2?'':'ABCD'[i]+'．')+question.choices[i]).join('、');
+          feedback.append(node('strong', (isCorrect(question, answer) ? '答對了。' :
+            responseEntered(answer) ? '答錯了。' : '未作答。') + ' 正確答案：' + right));
+          if(question.kind===1&&!isCorrect(question,answer)) feedback.append(node("strong",diffText(question,answer)));
+        } else {
+          const detail=node('details');
+          detail.append(node('summary','展開參考答案與配分'),node('p',question.why),node('small',question.source));
+          feedback.append(detail);
+          return;
+        }
+        feedback.append(node('p', question.why));
+        const source = node('p', question.source);
+        source.className = 'text-small text-muted';
+        feedback.append(source);
+      }
+
+      function buildInputs(question, answer, locked) {
+        const inputs = el('inputs');
+        inputs.replaceChildren();
+        if (question.choices) {
+          const choices = node('fieldset');
+          choices.className = 'hq-choices';
+          const legend = node('legend', question.kind === 1 ? '選出所有正確選項' : '選一個答案');
+          legend.className = 'sr-only';
+          choices.append(legend);
+          question.choices.forEach((choice, index) => {
+            const label = node('label');
+            label.className = 'form-check';
+            const input = node('input');
+            input.className = 'form-check-input';
+            input.type = question.kind === 1 ? 'checkbox' : 'radio';
+            input.name = 'hq-choice';
+            input.value = index;
+            input.checked = Array.isArray(answer) && answer.includes(index);
+            input.disabled = locked;
+            input.addEventListener('change', () => {
+              state.exam[question.id] = readAnswer(question);
+              save();
+              syncTotals();
+            });
+            const prefix = question.kind === 2 ? '' : 'ABCD'[index] + '．';
+            const caption = node('span', prefix + choice);
+            caption.className = 'form-check-label';
+            label.append(input, caption);
+            choices.append(label);
+          });
+          inputs.append(choices);
+        } else {
+          const label = node('label', '你的答案');
+          label.className = 'form-label';
+          const input = node('textarea');
+          input.name = 'hq-response';
+          input.rows = question.kind === 3 ? 5 : 8;
+          input.placeholder = ({
+        'paper10-35':'每行一項：方法、做法、優點、局限。\n① 石牆、排水\n② 甲亭、乙亭\n③ 倉庫',
+        'paper10-36':'每行寫一種柱式、辨識特徵和建築例子，共五行。',
+        'paper10-37':'① 定義\n② 甲、乙各寫類型、依據、安排\n③ 判斷與訪談問題',
+        'paper10-38':'① 三項影響與證據\n② 另三項影響與例子\n③ 一項措施',
+        'paper10-39':'① 每行一種方式及一個例子，共八行\n② 兩項推論各欠的證據'
+        })[question.id] || '可按小問編號分行回答。繁簡中文均可。';
+          input.className = 'form-control';
+          input.value = typeof answer === 'string' ? answer : '';
+          input.readOnly = locked;
+          input.addEventListener('input', () => {
+            state.exam[question.id] = input.value;
+            syncTotals();
+            save();
+          });
+          label.append(input);
+          inputs.append(label);
+        }
+      }
+
+      function render() {
+        state.examIndex = Math.max(0, Math.min(state.examIndex, bank.length - 1));
+        const question = bank[state.examIndex];
+        el('status').textContent = '第 ' + (state.examIndex + 1) + '／' + bank.length + ' 題';
+        el('prev').disabled = state.examIndex === 0;
+        el('next').disabled = state.examIndex === bank.length - 1;
+        el('finish').textContent = state.submitted ? '重開模擬卷' : '交卷';
+        el('meta').textContent = labels[question.kind] + ' · ' + question.points + ' 分' +
+          (question.kind === 1 ? ' · 選對全部才得分' : '');
+        el('prompt').textContent = question.prompt;
+        const answer = state.exam[question.id];
+        buildInputs(question, answer, state.submitted);
+        el('feedback').hidden = !state.submitted;
+        el('feedback').replaceChildren();
+        if (state.submitted) showFeedback(question, answer);
+        syncTotals();
+        renderReview();
+      }
+
+      function readAnswer(question) {
+        if (!question.choices) return el('inputs').querySelector('textarea').value.trim();
+        return [...el('inputs').querySelectorAll('input:checked')].map(input => Number(input.value));
+      }
+
+      function changeIndex(delta) {
+        state.examIndex += delta;
+        window.scrollTo(0,0);
+        render();
+        save();
+      }
+
+
+      bank.forEach((q,i)=>{
+        const btn=node('button',i+1);
+        btn.addEventListener('click',()=>{
+          el('jump').open=false;
+          changeIndex(i-state.examIndex);
+        });
+        el('grid').append(btn);
+      });
+      function sheet(){
+        const objective=bank.slice(0,30).filter(q=>isCorrect(q,state.exam[q.id])).length;
+        return ['文化及古蹟旅遊｜模擬卷十　'+new Date(state.when).toLocaleString('zh-Hant'),
+          '客觀題 '+objective+'／30 分',
+          bank.slice(0,30).map((q,i)=>(i+1)+((state.exam[q.id]||[]).map(x=>(q.kind===2?'TF':'ABCD')[x]).join('')||'未答')).join(' '),
+          '名詞解釋 20 分 · 簡答 50 分 · 待批改',
+          ...bank.slice(30).map((q,i)=>(i+31)+'（'+q.points+' 分）'+q.prompt+'\n【作答】\n'+(state.exam[q.id]?.trim()||'（未作答）'))
+        ].join('\n\n');
+      }
+      function downloadSheet(){
+        const url=URL.createObjectURL(new Blob(['\ufeff',sheet()],{type:'text/plain;charset=utf-8'}));
+        const a=node('a');
+        a.href=url;
+        a.download='文化及古蹟旅遊－卷十答卷.txt';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),30000);
+        el('notice').textContent='如未找到下載檔，可按「複製答卷」。';
+      }
+      el('download').onclick=downloadSheet;
+      el('copy').onclick=async()=>{
+        const result=sheet();
+        try{
+          await navigator.clipboard.writeText(result);
+          el('notice').textContent='已複製。請貼回原對話讓 Codex 批改。';
+        } catch {
+          const fallback=el('fallback');
+          fallback.value=result;
+          fallback.hidden=false;
+          fallback.select();
+          el('notice').textContent='請手動複製下方答卷，貼回原對話。';
+        }
+      };
+      const goTo = index=>{el('jump').open=false;changeIndex(index-state.examIndex)};
+      el('terms').onclick=()=>goTo(30);
+      el('written').onclick=()=>goTo(34);
+      el('blank').onclick=()=>{
+        for(let offset=1;offset<=bank.length;offset++){
+          const idx=(state.examIndex+offset)%bank.length;
+          if(!responseEntered(state.exam[bank[idx].id])){goTo(idx);break;}
+        }
+      };
+      el('prev').addEventListener('click', () => changeIndex(-1));
+      el('next').addEventListener('click', () => changeIndex(1));
+
+      el('finish').addEventListener('click', () => {
+        if (state.submitted) {
+          if (!window.confirm('重新開始會清除本卷作答，確定重開嗎？')) return;
+          state = emptyExam();
+          el('notice').textContent = '';
+          el('fallback').value = '';
+          el('fallback').hidden = true;
+        } else {
+          const blanks = bank.map((q,i)=>!responseEntered(state.exam[q.id])?i+1:null).filter(Boolean);
+          if (blanks.length && !window.confirm('第 ' + blanks.join('、') + ' 題未作答。確定交卷嗎？')) return;
+          state.submitted = true;
+          state.when = new Date().toISOString();
+          save();
+          downloadSheet();
+        }
+        window.scrollTo(0,0);
+        el('jump').open=false;
+        state.examIndex = 0;
+        render();
+        save();
+      });
+
+
+      render();
+    })();
+  </script>
+</section>
+
+</body>
+</html>
